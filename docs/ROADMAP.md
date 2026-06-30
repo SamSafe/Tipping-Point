@@ -1,12 +1,15 @@
-# Roadmap — SKYBREAK
+# Roadmap — TIPPING POINT
 
 Sequencing principle: **de-risk the two pillars first.** Prove the living stage is fun, then prove
 combat feels good. Content (characters, art, menus) comes after both are proven. Don't build the
 12th character before the 1st move feels right.
 
 ## Milestone 0 — "Is the stage fun?" (the make-or-break prototype)
-**Goal:** validate the player-driven plane with zero combat.
-- Greybox scene: flat plane mesh + 2–4 capsule players (move + jump only).
+**Goal:** validate the player-driven moving stage with zero combat.
+- **Vehicle choice for M0:** the plane works, but a **surfboard/single-board** may be the *purer*
+  test — a tiny deck where balance is everything. If the weight/balance loop is fun there, it's fun
+  on every vehicle. Pick whichever is faster to grey-box; the `VehicleDynamics` model is the same.
+- Greybox scene: flat deck mesh + 2–4 capsule players (move + jump only).
 - `TiltSolver` (pure C#) driving roll/pitch from capsule positions, spring-damped, clamped.
 - Slope-slide force; ONE telegraphed hazard the tilt steers into.
 - Debug overlay: roll/pitch/torque, per-player load.

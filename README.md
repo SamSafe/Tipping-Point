@@ -1,13 +1,15 @@
-# Project: SKYBREAK (working title)
+# Project: TIPPING POINT
 
 A 2.5D platform fighter in the spirit of *Super Smash Bros.*, built in **Unity**, with two
 core differentiators:
 
 1. **Unique-ability roster** — every character is built around one signature mechanic, not a
    palette-swap of shared moves.
-2. **Living stages** — the signature launch stage is a flying **plane** whose orientation and
-   trajectory are *driven by where players stand*. Pile onto a wing and the aircraft banks,
-   dips, or rolls the whole battlefield toward environmental hazards.
+2. **Living vehicle stages** — stages are *moving platforms whose motion (tilt, momentum, heading)
+   is driven by where the players stand*, steering the shared battlefield toward or away from
+   hazards. The concept is **vehicle-agnostic**: plane, boat/raft, car convoy, surfboard, skis,
+   train. The **plane is the launch vehicle**, not the identity. See vehicle archetypes in
+   [docs/BRAINSTORM.md](docs/BRAINSTORM.md).
 
 Combat feel and the player-driven stage are the two pillars. Everything else serves them.
 
@@ -18,7 +20,7 @@ Combat feel and the player-driven stage are the two pillars. Everything else ser
 
 ## Docs
 - [docs/GDD.md](docs/GDD.md) — Game Design Document (vision, pillars, combat model, win conditions)
-- [docs/STAGE_MECHANIC.md](docs/STAGE_MECHANIC.md) — deep dive on the player-driven tilting plane
+- [docs/STAGE_MECHANIC.md](docs/STAGE_MECHANIC.md) — deep dive on the player-driven moving stage (vehicle-agnostic)
 - [docs/TECHNICAL_ARCHITECTURE.md](docs/TECHNICAL_ARCHITECTURE.md) — Unity systems, project layout, data model
 - [docs/ROADMAP.md](docs/ROADMAP.md) — milestones, what to prototype first, risk register
 - [docs/BRAINSTORM.md](docs/BRAINSTORM.md) — characters, abilities, stage themes, hazards (idea bank)

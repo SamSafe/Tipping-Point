@@ -1,6 +1,12 @@
 # Signature Mechanic — The Player-Driven Plane
 
-This is the feature that makes SKYBREAK *not* "Smash but worse." Treat it as the riskiest and
+> **Scope note:** this mechanic is **vehicle-agnostic**. The plane below is the *launch vehicle*
+> and the running example, but the same model drives boats (waves), car convoys (cornering),
+> surfboards/skis (gravity), and trains (track curves). Read "plane" as "the current vehicle"; the
+> only thing that changes per vehicle is the **external force channel** and the hazards. The code
+> abstraction is `VehicleDynamics` (see TECHNICAL_ARCHITECTURE.md); `TiltSolver` is its plane case.
+
+This is the feature that makes TIPPING POINT *not* "Smash but worse." Treat it as the riskiest and
 most important design problem. This doc is the source of truth for how the living stage works.
 
 ## 1. The fantasy
@@ -61,6 +67,10 @@ readout of roll/pitch/torque. **Ship nothing else until this is true:**
 > *legible* with zero combat and zero art." If not, retune the model above before building combat.
 
 ## 7. Stretch / later
+- **Other vehicles** as stages (boat, car convoy, surfboard, skis, train) — same `VehicleDynamics`,
+  different external force + hazards. See BRAINSTORM.md "Vehicle Archetypes."
+- **Vehicle transitions mid-match** (ski down → crash onto a train → launched onto a boat) — the
+  Descent phase made literal.
 - Multiple plane archetypes (heavy bomber = slow & stable; fighter jet = twitchy & extreme).
 - Mid-match transformations (wings shear off, shrinking the stage).
 - A neutral AI pilot fighting to re-level — a third "force" on the board.

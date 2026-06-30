@@ -1,10 +1,14 @@
-# Game Design Document — SKYBREAK
+# Game Design Document — TIPPING POINT
 
 ## 1. Vision statement
 A platform fighter where **the stage is a contested object, not a backdrop.** Players fight each
-other *and* fight over control of a moving battlefield. The flagship stage is a plane in flight:
-its pitch, roll, and heading respond to the combined weight/position of the fighters on it, so
-moving across the wings physically shoves the arena toward (or away from) hazards.
+other *and* fight over control of a moving battlefield. Stages are **vehicles in motion** — plane,
+boat, car convoy, surfboard, skis, train — whose tilt, momentum, and heading respond to the
+combined weight/position of the fighters on them, so moving across the platform physically shoves
+the arena toward (or away from) hazards. The mechanic is the constant; the vehicle is just the
+skin and the flavor of external force (lift / waves / cornering / gravity). The **plane is the
+launch vehicle**, not the project's identity — see vehicle archetypes in
+[BRAINSTORM.md](BRAINSTORM.md).
 
 ## 2. Design pillars
 1. **Positioning is a weapon.** Where you stand changes the world, not just your reach. The stage

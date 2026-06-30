@@ -19,7 +19,7 @@ take now so we don't get wrecked later.
       /Core        # game loop, match state, stocks, scoring, pause
       /Fighters    # FighterController, state machine, abilities
       /Combat      # hit/hurtboxes, damage %, knockback, hitstop
-      /Stage       # plane rigidbody, tilt/torque model, hazards
+      /Stage       # VehicleBody rigidbody, VehicleDynamics (tilt/torque + external force), hazards
       /Input       # InputSystem wrappers, per-player device binding
       /Data        # ScriptableObjects: characters, moves, stages, hazards
       /UI          # HUD (% / stocks), menus, char select
@@ -44,15 +44,20 @@ take now so we don't get wrecked later.
   Make it explicit and inspectable; most fighter bugs are illegal state transitions.
 
 ### 3.2 Stage (the signature layer) — see STAGE_MECHANIC.md for design
-- `PlaneBody`: a Rigidbody for the whole stage. Fighters are parented/coupled to its surface so
-  tilt carries them.
-- `TiltSolver`: each fixed step, sample fighter positions → compute torque about the pivot →
-  drive target roll/pitch → spring-damp toward it (clamped). All tunables are serialized fields.
+The stage is **vehicle-agnostic**: one engine, many skins (plane/boat/car/surf/ski/train).
+- `VehicleBody`: a Rigidbody for the whole stage. Fighters are parented/coupled to its surface so
+  tilt/motion carries them.
+- `VehicleDynamics` (the core, formerly "TiltSolver"): each fixed step, sample fighter positions →
+  compute load torque about the pivot → add the vehicle's **external force channel** (lift / wave
+  noise / cornering / downhill gravity) → drive target roll/pitch/heading → spring-damp toward it
+  (clamped). All tunables are serialized fields; the per-vehicle values come from `VehicleData`.
 - `SlopeForce`: applies sliding force to fighters based on current tilt.
-- `HazardController`: spawns/telegraphs/triggers hazards; couples plane heading to which hazards
+- `HazardController`: spawns/telegraphs/triggers hazards; couples vehicle heading to which hazards
   approach. Hazards are data (`HazardData` SO): windup time, damage, KO behavior, spawn side.
-- Keep `TiltSolver` math **deterministic and Unity-decoupled** (plain C#, fed positions + dt) so
-  it's testable and netcode-portable.
+- Keep `VehicleDynamics` math **deterministic and Unity-decoupled** (plain C#, fed positions +
+  external force + dt) so it's testable and netcode-portable. Each vehicle is a `VehicleData` SO
+  filling the same tunables — a ski slope is "external force = gravity"; a boat is "external force =
+  wave noise."
 
 ### 3.3 Input (local multiplayer)
 - Unity **Input System** with `PlayerInputManager` for join-by-device. Each fighter owns a device
@@ -60,8 +65,8 @@ take now so we don't get wrecked later.
 
 ### 3.4 Data model (ScriptableObjects)
 - `CharacterData` (stats, weight, jump count, ability refs), `MoveData` (frames, boxes, damage,
-  knockback, cancel windows), `StageData`, `HazardData`. Designers tune in the Inspector; no
-  recompiles to balance.
+  knockback, cancel windows), `StageData`, `VehicleData` (dynamics tunables + external-force type +
+  hazard set per vehicle), `HazardData`. Designers tune in the Inspector; no recompiles to balance.
 
 ## 4. Determinism & fixed timestep
 - Run all gameplay in `FixedUpdate` at a fixed tick (e.g. 60 Hz). Never tie gameplay to frame
@@ -78,7 +83,7 @@ We are NOT building netcode now. We only pay the low-cost habits that make it po
 That's it. Anything more is premature.
 
 ## 6. Testing
-- **EditMode unit tests** for the pure-C# `TiltSolver` and knockback math (no scene needed).
+- **EditMode unit tests** for the pure-C# `VehicleDynamics` and knockback math (no scene needed).
 - A `TestRoom` scene with a dummy that displays % and resets, plus the debug frame-data overlay,
   for tuning move feel.
 - The Milestone 0 greybox scene is itself the acceptance test for the stage mechanic.

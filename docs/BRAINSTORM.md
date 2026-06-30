@@ -5,7 +5,8 @@ character is a verb*, *readable chaos*, *feel before content*.
 
 ## A. Characters — each is ONE signature verb
 The roster theme that fits the living-stage concept: **everyone's ability interacts with the
-stage's tilt, weight, or motion.** That makes the plane the connective tissue of the whole cast.
+stage's tilt, weight, or motion.** That makes the moving stage the connective tissue of the whole
+cast — the abilities read the same whether the vehicle is a plane, a boat, or a surfboard.
 
 1. **The Anchor** — *verb: pin.* Can plant himself and massively increase his "load" on the plane,
    forcing a violent tilt. Heavy, slow, a walking center-of-gravity bomb. Stage-control king.
@@ -27,7 +28,25 @@ stage's tilt, weight, or motion.** That makes the plane the connective tissue of
 > Design rule: if you removed the stage, would the character still be interesting *and* still feel
 > different from the others? Aim yes to both, but lean into stage-interaction as the hook.
 
-## B. Plane archetypes (stages within the concept)
+## A2. Vehicle archetypes (the core is vehicle-agnostic)
+The signature mechanic is one engine (`VehicleDynamics`) with many skins. Each vehicle = same
+load→tilt loop + a different **external force** + different hazards. The plane is just the launch
+vehicle.
+
+| Vehicle | Tilt/motion axis | External force | Signature hazards | Ringout flavor |
+|---|---|---|---|---|
+| **Plane** (launch) | pitch + roll | lift / air | storms, peaks, flak | flung off the wing |
+| **Boat / raft** | roll + pitch (rocking) | waves | rocks, whirlpools, rogue waves | man overboard |
+| **Car / truck convoy** | lean + fishtail | momentum / cornering | traffic, oncoming, cliff turns | thrown into traffic |
+| **Surfboard** | carve balance (tiny deck) | the wave itself | wave breaking / closing out | wipeout |
+| **Skis / snowboard / sled** | weight-shift steering | gravity (downhill) | trees, cliffs, avalanche behind | hit a tree / off-piste |
+| **Train (car tops)** | sway + couple/uncouple | track curves | tunnels (duck!), low bridges | knocked off / under a tunnel |
+
+Wilder later: mine cart, hot-air balloon, walking mech, giant creature's back, raft on lava,
+runaway elevator. **Vehicle transitions** within one match (ski → train → boat) make the "phases"
+literal — see §H and STAGE_MECHANIC §7.
+
+## B. Plane archetypes (sub-variants of the launch vehicle)
 - **Bomber** — huge, heavy, slow to tilt, very stable. Forgiving / beginner stage.
 - **Fighter jet** — small deck, twitchy, extreme tilt. High-skill, high-chaos.
 - **Cargo plane** — open rear ramp = a moving blast zone; cargo shifts as a hazard.
@@ -130,5 +149,8 @@ don't build them yet.
 - No more than ~4 characters until combat + stage are proven.
 
 ## G. Naming / theme seeds
-- Working title **SKYBREAK**. Alts: *Wingfall*, *Banked*, *Crosswind*, *Stall*, *Ringout Airways*.
-- Tone: cartoon dogfight, readable, punchy. The plane is a co-star with personality.
+- **Title: TIPPING POINT** (chosen). Names the mechanic directly — the balance threshold where the
+  platform commits — and is vehicle-agnostic (works for plane, boat, ski, surf, train alike).
+- Runner-up seeds if ever revisited: *Overboard*, *SWAY*, *Joyride*, *Counterweight*, *Capsize*.
+- Tone: readable, punchy, slightly cartoon-physics. The **vehicle is a co-star with personality** —
+  it lurches, lists, and reacts; players should *feel* it move.
