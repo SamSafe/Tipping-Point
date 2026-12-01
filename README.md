@@ -1,4 +1,8 @@
-# Project: TIPPING POINT
+# Tipping Point
+
+Design for a 2.5D platform fighter where players steer a moving stage through their positioning and fight around the hazards it creates.
+
+[Stage mechanics](docs/STAGE_MECHANIC.md) · [Game design document](docs/GDD.md)
 
 A 2.5D platform fighter in the spirit of *Super Smash Bros.*, built in **Unity**, with two
 core differentiators:
