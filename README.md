@@ -4,9 +4,6 @@ Design for a 2.5D platform fighter where players steer a moving stage through th
 
 [Stage mechanics](docs/STAGE_MECHANIC.md) · [Game design document](docs/GDD.md)
 
-A 2.5D platform fighter in the spirit of *Super Smash Bros.*, built in **Unity**, with two
-core differentiators:
-
 1. **Unique-ability roster** — every character is built around one signature mechanic, not a
    palette-swap of shared moves.
 2. **Living vehicle stages** — stages are *moving platforms whose motion (tilt, momentum, heading)
@@ -18,7 +15,7 @@ core differentiators:
 Combat feel and the player-driven stage are the two pillars. Everything else serves them.
 
 ## Status
-- Pre-production. Empty repo. No code yet.
+- Pre-production. This branch contains the design documents.
 - Target: **local couch multiplayer first** (2–4 players, shared screen). Online (rollback) is
   explicitly deferred — see [docs/ROADMAP.md](docs/ROADMAP.md).
 
